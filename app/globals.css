@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #faf6ee;
+  --bg2: #f1e9db;
+  --ink: #2b2419;
+  --ink-soft: #6a5f4e;
+  --gold: #b89846;
+  --gold-d: #9b7e2c;
+  --gold-l: #e2c982;
+  --feat1: #efd99b;
+  --feat2: #dcbb6e;
+  --feat-ink: #473a1c;
+  --anchor: #2b2419;
+  --anchor-d: #1c160c;
+  --cream: #fbf6ea;
+  --blush: #ece0c9;
+  --rose: #d49a95;
+  --rose-soft: #f4deda;
+  --muted: #9b8f78;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- Shimmering gold script accent ---------- */
+.shine {
+  background: linear-gradient(
+    100deg,
+    var(--gold-d) 20%,
+    var(--gold-l) 45%,
+    #efe2c2 50%,
+    var(--gold-l) 55%,
+    var(--gold-d) 80%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* ---------- Entrance + motion ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+@keyframes flutter {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(5deg);
+  }
+}
+
+.fade {
+  animation: fadeUp 0.9s ease both;
+}
+.fade.d1 {
+  animation-delay: 0.1s;
+}
+.fade.d2 {
+  animation-delay: 0.25s;
+}
+.fade.d3 {
+  animation-delay: 0.4s;
+}
+.fade.d4 {
+  animation-delay: 0.55s;
+}
+
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+.spark {
+  position: absolute;
+  z-index: 3;
+  color: #fbf3da;
+  animation: twinkle 3s ease-in-out infinite;
+  text-shadow: 0 0 8px rgba(255, 247, 220, 0.85);
+  pointer-events: none;
+}
+
+.flutter {
+  animation: flutter 4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* butterflies drifting across the page */
+@keyframes fly1 {
+  0%   { transform: translate(0, 0) rotate(-4deg); }
+  25%  { transform: translate(40px, -34px) rotate(6deg); }
+  50%  { transform: translate(72px, 18px) rotate(-5deg); }
+  75%  { transform: translate(26px, 46px) rotate(5deg); }
+  100% { transform: translate(0, 0) rotate(-4deg); }
+}
+@keyframes fly2 {
+  0%   { transform: translate(0, 0) rotate(3deg); }
+  33%  { transform: translate(-46px, 36px) rotate(-7deg); }
+  66%  { transform: translate(36px, 62px) rotate(7deg); }
+  100% { transform: translate(0, 0) rotate(3deg); }
+}
+@keyframes fly3 {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  50%  { transform: translate(-56px, -36px) rotate(10deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+.fly1 { animation: fly1 24s ease-in-out infinite; }
+.fly2 { animation: fly2 26s ease-in-out infinite; }
+.fly3 { animation: fly3 20s ease-in-out infinite; }
+
+/* ---------- Small shared helpers ---------- */
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-d);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shine,
+  .fade,
+  .floaty,
+  .spark,
+  .flutter,
+  .fly1,
+  .fly2,
+  .fly3 {
+    animation: none;
+  }
+}

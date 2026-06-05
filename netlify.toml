@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+# Netlify auto-installs @netlify/plugin-nextjs for Next.js sites.
+# It is declared here explicitly so the Next.js runtime is always used.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
