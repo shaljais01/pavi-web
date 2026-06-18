@@ -83,7 +83,7 @@ export default function OrderConfirmationPage() {
           <ul className="text-[14.5px] text-inksoft space-y-1.5">
             <li>✦ We&rsquo;ll pack your order with care</li>
             <li>✦ Estimated delivery: 5–7 business days</li>
-            <li>✦ Pay cash on delivery</li>
+            <li>✦ Your payment was received successfully</li>
           </ul>
         </div>
       </div>

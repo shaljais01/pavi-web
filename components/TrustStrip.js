@@ -2,7 +2,7 @@ const items = [
   { title: "Pure on skin", sub: "Hypoallergenic · never green" },
   { title: "100% Waterproof", sub: "Shower · swim · sweat" },
   { title: "Forever shine", sub: "Tarnish-free, every day" },
-  { title: "Secure checkout", sub: "UPI · Cards · COD" },
+  { title: "Secure checkout", sub: "UPI · Cards · NetBanking" },
 ];
 
 export default function TrustStrip() {

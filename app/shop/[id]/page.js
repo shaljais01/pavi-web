@@ -72,7 +72,7 @@ export default async function ProductPage({ params }) {
           <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-inksoft">
             <span>✓ Free shipping over ₹999</span>
             <span>✓ 365-day anti-tarnish promise</span>
-            <span>✓ Cash on delivery</span>
+            <span>✓ Secure online payment</span>
           </div>
         </div>
       </div>

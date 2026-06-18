@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { useCart } from "../../components/cart/CartContext";
 import { formatPrice } from "../../lib/products";
-import { makeOrderId, saveLastOrder, INDIAN_STATES } from "../../lib/orders";
+import { saveLastOrder, INDIAN_STATES } from "../../lib/orders";
+import { shippingFor } from "../../lib/pricing";
 
 function Field({ label, children, error }) {
   return (
@@ -28,11 +30,11 @@ export default function CheckoutPage() {
     email: "", phone: "", fullName: "", line1: "", line2: "",
     city: "", state: "", pincode: "",
   });
-  const [payment, setPayment] = useState("cod");
   const [errors, setErrors] = useState({});
   const [placing, setPlacing] = useState(false);
+  const [error, setError] = useState("");
 
-  const shipping = subtotal >= 999 || subtotal === 0 ? 0 : 49;
+  const shipping = shippingFor(subtotal);
   const total = subtotal + shipping;
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -49,24 +51,80 @@ export default function CheckoutPage() {
     return Object.keys(e).length === 0;
   }
 
-  function placeOrder(ev) {
-    ev.preventDefault();
-    if (items.length === 0 || payment !== "cod") return;
-    if (!validate()) return;
-    setPlacing(true);
-    const order = {
-      id: makeOrderId(),
-      date: new Date().toISOString(),
-      items,
-      subtotal,
-      shipping,
-      total,
-      payment: "Cash on Delivery",
-      address: { ...form },
-    };
+  function finish(order) {
     saveLastOrder(order);
     clear();
     router.push(`/order-confirmation?id=${order.id}`);
+  }
+
+  async function placeOrder(ev) {
+    ev.preventDefault();
+    if (items.length === 0) return;
+    if (!validate()) return;
+    setError("");
+    setPlacing(true);
+
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: items.map((i) => ({ id: i.id, qty: i.qty })),
+          address: { ...form },
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Could not place order.");
+
+      // Online payment via Razorpay.
+      if (typeof window === "undefined" || !window.Razorpay) {
+        throw new Error("Payment is still loading — please try again in a moment.");
+      }
+      const rzp = new window.Razorpay({
+        key: data.keyId,
+        order_id: data.razorpayOrderId,
+        amount: data.amount,
+        currency: data.currency,
+        name: "PAVI",
+        description: `Order ${data.orderId}`,
+        prefill: { name: form.fullName, email: form.email, contact: form.phone },
+        theme: { color: "#9b7e2c" },
+        handler: async (resp) => {
+          try {
+            const vr = await fetch("/api/payment/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                orderId: data.orderId,
+                razorpay_order_id: resp.razorpay_order_id,
+                razorpay_payment_id: resp.razorpay_payment_id,
+                razorpay_signature: resp.razorpay_signature,
+              }),
+            });
+            const vd = await vr.json();
+            if (!vr.ok) throw new Error(vd.error || "Payment verification failed.");
+            finish(data.order);
+          } catch (err) {
+            setError(err.message);
+            setPlacing(false);
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            setError("Payment cancelled — you can try again.");
+            setPlacing(false);
+          },
+        },
+      });
+      rzp.on("payment.failed", (resp) => {
+        setError(resp?.error?.description || "Payment failed. Please try again.");
+        setPlacing(false);
+      });
+      rzp.open();
+    } catch (err) {
+      setError(err.message || "Something went wrong. Please try again.");
+      setPlacing(false);
+    }
   }
 
   if (ready && items.length === 0) {
@@ -84,6 +142,7 @@ export default function CheckoutPage() {
 
   return (
     <main className="px-[7vw] py-[56px] min-h-[60vh]">
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
       <div className="text-center mb-[44px]">
         <p className="eyebrow mb-3">Checkout</p>
         <h1 className="font-serif text-[46px] font-semibold">Almost yours</h1>
@@ -137,22 +196,11 @@ export default function CheckoutPage() {
 
           <section>
             <h2 className="font-serif text-[24px] font-semibold mb-4">Payment</h2>
-            <div className="space-y-3">
-              <label className={`flex items-start gap-3 p-4 rounded-[10px] border cursor-pointer transition ${payment === "cod" ? "border-goldd bg-sand" : "border-[#e0d4bf]"}`}>
-                <input type="radio" name="pay" checked={payment === "cod"} onChange={() => setPayment("cod")} className="mt-1 accent-[#9b7e2c]" />
-                <span>
-                  <span className="block font-medium">Cash on Delivery</span>
-                  <span className="block text-[13px] text-inksoft">Pay in cash when your order arrives.</span>
-                </span>
-              </label>
-
-              <label className="flex items-start gap-3 p-4 rounded-[10px] border border-[#e0d4bf] opacity-60 cursor-not-allowed">
-                <input type="radio" name="pay" disabled className="mt-1" />
-                <span>
-                  <span className="block font-medium">Pay online — UPI · Cards · NetBanking</span>
-                  <span className="block text-[13px] text-inksoft">Activates when our secure payment gateway goes live.</span>
-                </span>
-              </label>
+            <div className="flex items-start gap-3 p-4 rounded-[10px] border border-goldd bg-sand">
+              <span>
+                <span className="block font-medium">Pay online — UPI · Cards · NetBanking</span>
+                <span className="block text-[13px] text-inksoft">Secure payment via Razorpay. You&rsquo;ll complete payment on the next step.</span>
+              </span>
             </div>
           </section>
         </div>
@@ -174,12 +222,16 @@ export default function CheckoutPage() {
             <div className="flex justify-between text-[18px] font-serif pt-2"><span>Total</span><span className="text-goldd">{formatPrice(total)}</span></div>
           </div>
 
+          {error && (
+            <p className="mt-4 text-[13px] text-rose bg-rose/10 rounded-[8px] px-3 py-2">{error}</p>
+          )}
+
           <button
             type="submit"
             disabled={placing}
             className="mt-6 w-full bg-ink text-ivory px-8 py-[16px] text-[13px] tracking-[2px] uppercase rounded-full hover:bg-goldd transition disabled:opacity-60"
           >
-            {placing ? "Placing order…" : "Place order (COD)"}
+            {placing ? "Processing…" : `Pay ${formatPrice(total)}`}
           </button>
           <p className="text-[12px] text-muted text-center mt-3">365-day anti-tarnish promise · Free shipping over ₹999</p>
         </div>

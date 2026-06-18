@@ -8,7 +8,7 @@ export default function Footer() {
         Pure · Daily · Keeps up
       </div>
       <div className="text-[12px] tracking-[1.5px] text-[#b9a884]">
-        Secure checkout · UPI · Visa · Mastercard · RuPay · Cash on Delivery
+        Secure checkout · UPI · Visa · Mastercard · RuPay · NetBanking
       </div>
     </footer>
   );

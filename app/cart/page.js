@@ -64,7 +64,7 @@ export default function CartPage() {
                 </div>
 
                 <div className="flex items-center border border-ink/25 rounded-full">
-                  <button onClick={() => updateQty(it.id, it.qty - 1)} className="px-3 py-1.5 text-lg leading-none hover:text-goldd" aria-label="Decrease">−</button>
+                  <button onClick={() => (it.qty <= 1 ? removeItem(it.id) : updateQty(it.id, it.qty - 1))} className="px-3 py-1.5 text-lg leading-none hover:text-goldd" aria-label="Decrease">−</button>
                   <span className="w-7 text-center text-[14px]">{it.qty}</span>
                   <button onClick={() => updateQty(it.id, it.qty + 1)} className="px-3 py-1.5 text-lg leading-none hover:text-goldd" aria-label="Increase">+</button>
                 </div>
@@ -110,7 +110,7 @@ export default function CartPage() {
 
           <div className="mt-6 text-[12.5px] text-muted space-y-1.5">
             <p>✓ 365-day anti-tarnish promise</p>
-            <p>✓ Secure checkout · UPI · Cards · COD</p>
+            <p>✓ Secure checkout · UPI · Cards · NetBanking</p>
           </div>
         </div>
       </div>
