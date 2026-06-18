@@ -1,5 +1,9 @@
 import { Cormorant_Garamond, Jost, Parisienne } from "next/font/google";
 import "./globals.css";
+import { CartProvider } from "../components/cart/CartContext";
+import AnnounceBar from "../components/AnnounceBar";
+import Nav from "../components/Nav";
+import Footer from "../components/Footer";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -63,7 +67,14 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${cormorant.variable} ${jost.variable} ${parisienne.variable}`}
     >
-      <body className="bg-ivory text-ink font-sans antialiased overflow-x-hidden">{children}</body>
+      <body className="bg-ivory text-ink font-sans antialiased overflow-x-hidden">
+        <CartProvider>
+          <AnnounceBar />
+          <Nav />
+          {children}
+          <Footer />
+        </CartProvider>
+      </body>
     </html>
   );
 }

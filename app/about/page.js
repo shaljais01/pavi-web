@@ -1,10 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Butterfly from "../../components/Butterfly";
-import AnnounceBar from "../../components/AnnounceBar";
-import Nav from "../../components/Nav";
 import TrustBadges from "../../components/TrustBadges";
-import Footer from "../../components/Footer";
 
 export const metadata = {
   title: "Our Story",
@@ -29,10 +26,7 @@ const values = [
 
 export default function AboutPage() {
   return (
-    <>
-      <AnnounceBar />
-      <Nav />
-      <main>
+    <main>
         {/* Hero */}
         <section className="text-center px-[7vw] pt-[80px] pb-[64px]">
           <p className="eyebrow mb-5">Our Story</p>
@@ -127,7 +121,7 @@ export default function AboutPage() {
             ever tarnishes, we&rsquo;ll replace it.
           </p>
           <Link
-            href="/"
+            href="/shop"
             className="inline-block bg-ink text-feat1 px-[38px] py-[17px] text-[13px] tracking-[2px] uppercase rounded-full hover:bg-anchord transition"
           >
             Shop the edit
@@ -135,8 +129,6 @@ export default function AboutPage() {
         </section>
 
         <TrustBadges />
-      </main>
-      <Footer />
-    </>
+    </main>
   );
 }

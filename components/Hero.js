@@ -21,7 +21,7 @@ export default function Hero() {
         </p>
         <div className="flex items-center gap-[26px] flex-wrap fade d3">
           <Link
-            href="/"
+            href="/shop"
             className="bg-ink text-ivory px-[38px] py-[17px] text-[13px] tracking-[2px] uppercase rounded-full shadow-[0_10px_24px_rgba(36,31,26,0.18)] hover:bg-goldd hover:-translate-y-0.5 transition"
           >
             Shop the edit

@@ -71,9 +71,32 @@ export function IconChain({ className = "" }) {
   );
 }
 
+export function IconStud({ className = "" }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <circle cx="50" cy="50" r="13" stroke={STROKE} strokeWidth="2.6" fill="#E2C982" fillOpacity="0.5" />
+      <path d="M50 30 L53 44 L50 50 L47 44 Z" fill="#E2C982" stroke={DEEP} strokeWidth="1" />
+      <circle cx="50" cy="50" r="3" fill={DEEP} />
+    </svg>
+  );
+}
+
+export function IconBracelet({ className = "" }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M18 50 C 18 32, 82 32, 82 50 C 82 68, 18 68, 18 50 Z" stroke={STROKE} strokeWidth="2.4" />
+      <circle cx="30" cy="40" r="3" fill={DEEP} />
+      <circle cx="50" cy="35.5" r="3.4" fill="#E2C982" stroke={DEEP} strokeWidth="1" />
+      <circle cx="70" cy="40" r="3" fill={DEEP} />
+    </svg>
+  );
+}
+
 export const ICONS = {
   hoop: IconHoop,
   pendant: IconPendant,
   ring: IconRing,
   chain: IconChain,
+  stud: IconStud,
+  bracelet: IconBracelet,
 };
